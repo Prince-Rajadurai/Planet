@@ -1,0 +1,100 @@
+<%- include("partials/header")%>
+    <main>
+        <div id="imageCon">
+            <img src="./assets/planet-mercury.svg" id="image">
+
+        </div>
+        <div id="planetCon">
+            <h1>
+                <%=planet.name%>
+            </h1>
+            <p id="contentDes">Mercury is the smallest planet in the Solar System and the closest to the Sun. Its orbit
+                around the Sun
+                takes 87.97 Earth days, the shortest of all the Sun's planets. Mercury is one of four terrestrial
+                planets in the Solar System, and is a rocky body like Earth.</p>
+            <p id="source"> Source : <a href="" id="contentSrc">Wikipedia</a></p>
+            <button id="overview" class="btn">
+                <span>01</span>
+                OVERVIEW
+            </button>
+            <button id="internal" class="btn">
+                <span>02</span>
+                INTERNAL STRUCTURE
+            </button>
+            <button id="geology" class="btn">
+                <span>03</span>
+                SURFACE GEOLOGY
+            </button>
+        </div>
+    </main>
+    <%- include("partials/footer")%>
+        <script>
+            const image = document.getElementById("image");
+            const content = document.getElementById("contentDes");
+            const source = document.getElementById("contentSrc");
+
+            const overview = document.getElementById("overview");
+            const internal = document.getElementById("internal");
+            const geology = document.getElementById("geology");
+
+            const btnList = [overview, internal, geology];
+
+            function setActiveBtn(activeBtn) {
+
+                btnList.forEach((ele) => {
+                    ele.classList.remove("btn");
+
+                    if (ele == activeBtn) {
+                        ele.style.backgroundColor = "<%=planet.colors.background%>";
+                        ele.style.border = "<%=planet.colors.border%>";
+                    } else {
+                        ele.style.backgroundColor = "";
+                        ele.style.border = "";
+                        ele.classList.add("btn");
+                    }
+                })
+            }
+
+            overview.addEventListener("click", () => {
+
+                setActiveBtn(overview);
+
+                image.src = "<%=planet.images.planet%>";
+                content.textContent = "<%=planet.overview.content%>";
+                source.href = "<%=planet.overview.source%>";
+
+
+            });
+
+            internal.addEventListener("click", () => {
+
+                setActiveBtn(internal);
+
+                image.src = ".<%=planet.images.internal%>";
+                content.textContent = "<%=planet.structure.content%>";
+                source.href = "<%=planet.structure.source%>";
+
+
+
+            });
+
+            geology.addEventListener("click", () => {
+    
+                setActiveBtn(geology);
+
+                image.src = ".<%=planet.images.geology%>";
+                content.textContent = "<%=planet.geology.content%>";
+                source.href = "<%=planet.geology.source%>";
+
+
+
+            });
+
+            overview.click();
+        </script>
+        </body>
+        <script>
+
+        </script>
+
+        </html>
